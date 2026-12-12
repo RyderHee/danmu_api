@@ -9,7 +9,6 @@ import { HttpsProxyAgent } from 'https-proxy-agent';
 import dotenv from 'dotenv';
 import { Request as NodeFetchRequest } from 'node-fetch';
 import { handleRequestWithTrace } from './worker.js';
-import { handleCctvSign } from './cctv-sign.js';
 import { Globals, globals } from './configs/globals.js';
 import { Envs } from './configs/envs.js';
 import { clearBangumiDataCache, initBangumiData, syncBangumiDataLifecycleOnConfigChange } from './utils/bangumi-data-util.js';
@@ -325,7 +324,6 @@ function createServer() {
       // 构造完整的请求 URL，反向代理场景优先使用客户端原始协议
       const scheme = resolvePublicRequestProtocol(req);
       const fullUrl = `${scheme}://${req.headers.host}${req.url}`;
-      if (await handleCctvSign(req, res, fullUrl)) return;
 
       // 获取请求客户端的ip，兼容反向代理场景
       let clientIp = 'unknown';
